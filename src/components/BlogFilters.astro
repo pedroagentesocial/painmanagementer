@@ -8,16 +8,16 @@
    La busqueda y la categoria quedan en la URL (?q=...&categoria=...) para
    poder compartir o recargar.
 
-   Los articulos no tienen un campo de categoria: las "categorias" son los
-   tags que comparten varios articulos. Un articulo puede estar en varias.
+   Las categorias son 6 grupos amplios armados con los tags de cada articulo
+   (ver src/lib/blogCategories.ts). Un articulo puede estar en varias.
 
-   Cada tarjeta lleva `data-blog-card`, `data-category` (sus tags separados
+   Cada tarjeta lleva `data-blog-card`, `data-category` (sus grupos separados
    por "|") y `data-search` (texto ya normalizado). Al cambiar el filtro se
    avisa al paginador con el evento `blog:filter` para que vuelva a paginar
    solo los resultados. */
 interface Props {
   locale: 'es' | 'en';
-  categories: { name: string; count: number }[];
+  categories: { name: string; label: string; count: number }[];
   total: number;
 }
 const { locale, categories, total } = Astro.props;
@@ -85,7 +85,7 @@ const L =
     </button>
     {categories.map((c) => (
       <button type="button" class="blog-filters__chip" data-filter-cat={c.name} aria-pressed="false">
-        {c.name} <span class="blog-filters__count" data-count-for={c.name}>{c.count}</span>
+        {c.label} <span class="blog-filters__count" data-count-for={c.name}>{c.count}</span>
       </button>
     ))}
   </div>
@@ -387,7 +387,7 @@ const L =
       let shown = 0;
       let totalText = 0;
 
-      /* Un articulo puede tener varios tags (categorias). */
+      /* Un articulo puede estar en varias categorias. */
       cards.forEach((card) => {
         const textOk = matchesText(card, words);
         const cats = (card.dataset.category || '').split('|').filter(Boolean);

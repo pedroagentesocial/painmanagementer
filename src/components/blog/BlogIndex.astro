@@ -3,25 +3,25 @@ import { getLangFromUrl, useTranslations, useTranslatedPath } from '../../i18n/u
 import { getPosts, postSlug, readingMinutes, formatDate } from '../../lib/blog';
 import BlogPager from '../BlogPager.astro';
 import BlogFilters from '../BlogFilters.astro';
+import { CATEGORIES, postCategories, categorySlug, categoryLabel, type CategoryKey } from '../../lib/blogCategories';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const localize = useTranslatedPath(lang);
 const posts = await getPosts(lang);
 
-/* Los articulos no tienen campo de categoria: se usan como categorias los
-   tags que comparten al menos 3 articulos (los mas usados primero); con menos
-   seria casi un boton por articulo. Texto de busqueda normalizado (minusculas,
-   sin acentos) con titulo, descripcion y todos los tags. */
-const MIN_POSTS_PER_CATEGORY = 3;
-const cleanTags = (p: (typeof posts)[number]) => [...new Set(p.data.tags.map((t) => t.trim()).filter(Boolean))];
-const tagCounts = new Map<string, number>();
-posts.forEach((p) => cleanTags(p).forEach((t) => tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1)));
-const categories = [...tagCounts]
-  .filter(([, count]) => count >= MIN_POSTS_PER_CATEGORY)
-  .map(([name, count]) => ({ name, count }))
-  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, lang));
-const categoryNames = new Set(categories.map((c) => c.name));
+/* Categorias: 6 grupos amplios (los mismos en es/en) a los que se asigna
+   cada tag en src/lib/blogCategories.ts; un articulo puede estar en varios.
+   Texto de busqueda normalizado (minusculas, sin acentos) con titulo,
+   descripcion y todos los tags. */
+const catSlugs = (p: (typeof posts)[number]) => postCategories(p.data.tags).map((k) => categorySlug(k, lang));
+const categories = (Object.keys(CATEGORIES) as CategoryKey[])
+  .map((k) => ({
+    name: categorySlug(k, lang),
+    label: categoryLabel(k, lang),
+    count: posts.filter((p) => postCategories(p.data.tags).includes(k)).length,
+  }))
+  .filter((c) => c.count > 0);
 const norm = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim();
 const searchText = (p: (typeof posts)[number]) =>
@@ -51,7 +51,7 @@ const searchText = (p: (typeof posts)[number]) =>
               class="reveal"
               style={`--reveal-delay:${(i % 2) * 70}ms`}
               data-blog-card
-              data-category={cleanTags(post).filter((t) => categoryNames.has(t)).join('|')}
+              data-category={catSlugs(post).join('|')}
               data-search={searchText(post)}
             >
               <a
