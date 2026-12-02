@@ -2,11 +2,30 @@
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '../../i18n/utils';
 import { getPosts, postSlug, readingMinutes, formatDate } from '../../lib/blog';
 import BlogPager from '../BlogPager.astro';
+import BlogFilters from '../BlogFilters.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const localize = useTranslatedPath(lang);
 const posts = await getPosts(lang);
+
+/* Los articulos no tienen campo de categoria: se usan como categorias los
+   tags que comparten al menos 3 articulos (los mas usados primero); con menos
+   seria casi un boton por articulo. Texto de busqueda normalizado (minusculas,
+   sin acentos) con titulo, descripcion y todos los tags. */
+const MIN_POSTS_PER_CATEGORY = 3;
+const cleanTags = (p: (typeof posts)[number]) => [...new Set(p.data.tags.map((t) => t.trim()).filter(Boolean))];
+const tagCounts = new Map<string, number>();
+posts.forEach((p) => cleanTags(p).forEach((t) => tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1)));
+const categories = [...tagCounts]
+  .filter(([, count]) => count >= MIN_POSTS_PER_CATEGORY)
+  .map(([name, count]) => ({ name, count }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, lang));
+const categoryNames = new Set(categories.map((c) => c.name));
+const norm = (s: string) =>
+  s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim();
+const searchText = (p: (typeof posts)[number]) =>
+  norm([p.data.title, p.data.description, ...p.data.tags].join(' '));
 ---
 
 <section class="mx-auto max-w-6xl px-5 pb-24 pt-32 sm:px-8 sm:pt-36">
@@ -25,9 +44,16 @@ const posts = await getPosts(lang);
       <p class="mt-14 text-ink-soft">{t.blog.empty}</p>
     ) : (
       <>
-        <ul role="list" class="mt-14 grid gap-6 sm:grid-cols-2" data-blog-grid>
+        <BlogFilters locale={lang === 'es' ? 'es' : 'en'} categories={categories} total={posts.length} />
+        <ul role="list" class="grid gap-6 sm:grid-cols-2" data-blog-grid>
           {posts.map((post, i) => (
-            <li class="reveal" style={`--reveal-delay:${(i % 2) * 70}ms`} data-blog-card>
+            <li
+              class="reveal"
+              style={`--reveal-delay:${(i % 2) * 70}ms`}
+              data-blog-card
+              data-category={cleanTags(post).filter((t) => categoryNames.has(t)).join('|')}
+              data-search={searchText(post)}
+            >
               <a
                 href={localize(`blog/${postSlug(post)}`)}
                 class="group flex h-full flex-col rounded-3xl border border-ink/8 bg-paper-2 p-7 shadow-soft transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-clay-300 hover:shadow-lift sm:p-8"
