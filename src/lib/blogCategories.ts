@@ -75,7 +75,7 @@ const GROUPS: Record<CategoryKey, string[]> = {
     'bursitis', 'bursitis del codo', 'dolor de muneca', 'dolor de mano', 'dedo en gatillo',
     'tenosinovitis de de quervain', 'tendones', 'tendinitis', 'dolor de pie', 'dolor de talon', 'juanetes',
     'hallux valgus', 'costocondritis', 'pared toracica', 'osteoporosis', 'fracturas', 'salud osea',
-    'osteonecrosis', 'necrosis avascular',
+    'osteonecrosis', 'necrosis avascular', 'hallux rigidus',
     'joints', 'joint pain', 'arthritis', 'osteoarthritis', 'rheumatoid arthritis', 'psoriatic arthritis',
     'thumb arthritis', 'gout', 'autoimmune', 'knee pain', 'hip pain', 'shoulder pain', 'frozen shoulder',
     'adhesive capsulitis', 'rotator cuff', 'polymyalgia rheumatica', 'elbow pain', 'elbow bursitis',
