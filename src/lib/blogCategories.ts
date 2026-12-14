@@ -105,9 +105,10 @@ const GROUPS: Record<CategoryKey, string[]> = {
   sports: [
     'lesiones deportivas', 'lesiones', 'esguince de tobillo', 'periostitis tibial', 'cintilla iliotibial',
     'dolor patelofemoral', 'tendinitis de aquiles', 'codo de tenista', 'fascitis plantar',
-    'desgarro de isquiotibiales',
+    'desgarro de isquiotibiales', 'tendinitis rotuliana',
     'sports injuries', 'injuries', 'ankle sprain', 'shin splints', 'it band', 'patellofemoral pain',
     'achilles tendinitis', 'tennis elbow', 'plantar fasciitis', 'hamstring strain',
+    'patellar tendinitis',
   ],
 };
 
