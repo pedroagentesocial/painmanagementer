@@ -55,10 +55,11 @@ const GROUPS: Record<CategoryKey, string[]> = {
     'dolor de espalda', 'dolor lumbar', 'dolor de cuello', 'cervicalgia', 'latigazo cervical',
     'postura', 'columna', 'estenosis espinal', 'hernia discal', 'ciatica', 'espondilitis anquilosante',
     'articulacion sacroiliaca', 'sacroileitis', 'dolor de coxis', 'coccigodinia', 'accidentes de auto',
+    'espondilolistesis',
     // en
     'back pain', 'low back pain', 'neck pain', 'cervical pain', 'whiplash', 'posture', 'spine',
     'spinal stenosis', 'herniated disc', 'sciatica', 'ankylosing spondylitis', 'sacroiliac joint',
-    'sacroiliitis', 'tailbone pain', 'coccydynia', 'car accidents',
+    'sacroiliitis', 'tailbone pain', 'coccydynia', 'car accidents', 'spondylolisthesis',
   ],
   head: [
     'dolor de cabeza', 'cefaleas', 'migrana', 'cefalea en racimos', 'cefalea por abuso de medicamentos',
