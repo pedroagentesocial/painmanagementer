@@ -89,11 +89,11 @@ const GROUPS: Record<CategoryKey, string[]> = {
     'nervios', 'dolor nervioso', 'dolor neuropatico', 'neuropatia', 'compresion nerviosa', 'ciatica',
     'tunel carpiano', 'tunel cubital', 'tunel tarsiano', 'meralgia parestesica', 'neuroma de morton',
     'sindrome de la salida toracica', 'culebrilla', 'dolor del miembro fantasma', 'sdrc',
-    'neuralgia del trigemino', 'neuralgia occipital', 'boca ardiente',
+    'neuralgia del trigemino', 'neuralgia occipital', 'boca ardiente', 'neuralgia del pudendo',
     'nerves', 'nerve pain', 'neuropathic pain', 'neuropathy', 'nerve compression', 'sciatica',
     'carpal tunnel', 'cubital tunnel', 'tarsal tunnel', 'meralgia paresthetica', "morton's neuroma",
     'thoracic outlet syndrome', 'shingles', 'phantom limb pain', 'crps', 'trigeminal neuralgia',
-    'occipital neuralgia', 'burning mouth',
+    'occipital neuralgia', 'burning mouth', 'pudendal neuralgia',
   ],
   chronic: [
     'dolor cronico', 'fibromialgia', 'dolor pelvico', 'endometriosis', 'prostatitis cronica',
