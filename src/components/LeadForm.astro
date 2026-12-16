@@ -5,7 +5,7 @@ import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const privacyHref = lang === 'es' ? '/es/privacidad' : '/en/privacy';
+const privacyHref = lang === 'es' ? '/es/privacidad/' : '/en/privacy/';
 
 // Exact wording shown, in this locale. Travels with the lead as the consent
 // record, so it must match what the label renders below.

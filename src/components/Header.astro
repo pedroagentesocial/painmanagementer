@@ -11,7 +11,7 @@ const navItems = [
   { id: 'services', href: `${localize()}#services`, label: t.nav.services },
   { id: 'how', href: `${localize()}#how`, label: t.nav.how },
   { id: 'faq', href: `${localize()}#faq`, label: t.nav.faq },
-  { id: 'blog', href: localize('blog'), label: t.nav.blog },
+  { id: 'blog', href: `${localize('blog')}/`, label: t.nav.blog },
 ];
 // The blog is a page, not a home section, so the scroll-spy never marks it:
 // highlight it from the URL instead.
