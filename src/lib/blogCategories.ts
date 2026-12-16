@@ -98,10 +98,10 @@ const GROUPS: Record<CategoryKey, string[]> = {
   chronic: [
     'dolor cronico', 'fibromialgia', 'dolor pelvico', 'endometriosis', 'prostatitis cronica',
     'cistitis intersticial', 'dolor postquirurgico', 'dolor miofascial', 'dolor muscular', 'salud mental',
-    'sueno', 'insomnio', 'tratamientos', 'opioides', 'medicamentos', 'analgesicos', 'guias clinicas', 'sdrc',
+    'sueno', 'insomnio', 'tratamientos', 'opioides', 'medicamentos', 'analgesicos', 'guias clinicas', 'sdrc', 'acupuntura',
     'chronic pain', 'fibromyalgia', 'pelvic pain', 'chronic prostatitis', 'interstitial cystitis',
     'postsurgical pain', 'myofascial pain', 'muscle pain', 'mental health', 'sleep', 'insomnia', 'treatments',
-    'opioids', 'medications', 'pain relievers', 'clinical guidelines', 'crps',
+    'opioids', 'medications', 'pain relievers', 'clinical guidelines', 'crps', 'acupuncture',
   ],
   sports: [
     'lesiones deportivas', 'lesiones', 'esguince de tobillo', 'periostitis tibial', 'cintilla iliotibial',
