@@ -1,5 +1,6 @@
 ---
 title: 'Tennis elbow: why it hurts, how long it lasts and what the evidence says about injections'
+seoTitle: 'Tennis Elbow: Causes, How Long It Lasts and Treatment'
 description: "Tennis elbow causes pain on the outside of the elbow, and it doesn't only affect athletes. We explain what causes it, how to care for it, and why steroid injections aren't always the best option."
 pubDate: 2026-11-09
 tags: ['Tennis elbow', 'Tendonitis', 'Arm pain']
