@@ -64,10 +64,10 @@ const GROUPS: Record<CategoryKey, string[]> = {
   head: [
     'dolor de cabeza', 'cefaleas', 'migrana', 'cefalea en racimos', 'cefalea por abuso de medicamentos',
     'dolor facial', 'dolor orofacial', 'boca ardiente', 'dolor de mandibula', 'atm',
-    'neuralgia del trigemino', 'neuralgia occipital', 'cefalea tensional',
+    'neuralgia del trigemino', 'neuralgia occipital', 'cefalea tensional', 'arteritis de celulas gigantes',
     'headache', 'headache disorders', 'migraine', 'cluster headaches', 'medication overuse headache',
     'facial pain', 'orofacial pain', 'burning mouth', 'jaw pain', 'tmj', 'trigeminal neuralgia',
-    'occipital neuralgia', 'tension-type headache',
+    'occipital neuralgia', 'tension-type headache', 'giant cell arteritis',
   ],
   joints: [
     'articulaciones', 'dolor articular', 'artritis', 'artrosis', 'artritis reumatoide', 'artritis psoriasica',
