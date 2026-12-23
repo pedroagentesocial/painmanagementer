@@ -81,14 +81,14 @@ const GROUPS: Record<CategoryKey, string[]> = {
     'hallux valgus', 'costocondritis', 'pared toracica', 'osteoporosis', 'fracturas', 'salud osea',
     'osteonecrosis', 'necrosis avascular', 'hallux rigidus', 'contractura de dupuytren', 'metatarsalgia',
     'tendinitis del biceps', 'bursitis de la pata de ganso', 'lupus', 'desgarro del labrum',
-    'tendinitis calcificante', 'ablacion por radiofrecuencia',
+    'tendinitis calcificante', 'ablacion por radiofrecuencia', 'fracturas por estres',
     'joints', 'joint pain', 'arthritis', 'osteoarthritis', 'rheumatoid arthritis', 'psoriatic arthritis',
     'thumb arthritis', 'gout', 'autoimmune', 'knee pain', 'hip pain', 'shoulder pain', 'frozen shoulder',
     'adhesive capsulitis', 'rotator cuff', 'polymyalgia rheumatica', 'elbow pain', 'elbow bursitis',
     'wrist pain', 'hand pain', 'trigger finger', "de quervain's tenosynovitis", 'tendons', 'tendonitis',
     'foot pain', 'heel pain', 'bunions', 'costochondritis', 'chest wall', 'fractures', 'bone health',
     'avascular necrosis', 'dupuytren contracture', 'biceps tendinitis', 'pes anserine bursitis',
-    'labral tear', 'calcific tendinitis', 'radiofrequency ablation',
+    'labral tear', 'calcific tendinitis', 'radiofrequency ablation', 'stress fractures',
   ],
   nerves: [
     'nervios', 'dolor nervioso', 'dolor neuropatico', 'neuropatia', 'compresion nerviosa', 'ciatica',
@@ -115,10 +115,10 @@ const GROUPS: Record<CategoryKey, string[]> = {
   sports: [
     'lesiones deportivas', 'lesiones', 'esguince de tobillo', 'periostitis tibial', 'cintilla iliotibial',
     'dolor patelofemoral', 'tendinitis de aquiles', 'codo de tenista', 'fascitis plantar',
-    'desgarro de isquiotibiales', 'tendinitis rotuliana', 'desgarro del labrum',
+    'desgarro de isquiotibiales', 'tendinitis rotuliana', 'desgarro del labrum', 'fracturas por estres',
     'sports injuries', 'injuries', 'ankle sprain', 'shin splints', 'it band', 'patellofemoral pain',
     'achilles tendinitis', 'tennis elbow', 'plantar fasciitis', 'hamstring strain',
-    'patellar tendinitis', 'labral tear',
+    'patellar tendinitis', 'labral tear', 'stress fractures',
   ],
 };
 
