@@ -110,7 +110,7 @@ const GROUPS: Record<CategoryKey, string[]> = {
     'chronic pain', 'fibromyalgia', 'pelvic pain', 'chronic prostatitis', 'interstitial cystitis',
     'postsurgical pain', 'myofascial pain', 'muscle pain', 'mental health', 'sleep', 'insomnia', 'treatments',
     'opioids', 'medications', 'pain relievers', 'clinical guidelines', 'crps', 'acupuncture', 'epidural injections',
-    'radiofrequency ablation', 'spinal cord stimulation',
+    'radiofrequency ablation', 'spinal cord stimulation', 'tens',
   ],
   sports: [
     'lesiones deportivas', 'lesiones', 'esguince de tobillo', 'periostitis tibial', 'cintilla iliotibial',
