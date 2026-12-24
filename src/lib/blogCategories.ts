@@ -97,11 +97,12 @@ const GROUPS: Record<CategoryKey, string[]> = {
     'sindrome de la salida toracica', 'culebrilla', 'dolor del miembro fantasma', 'sdrc',
     'neuralgia del trigemino', 'neuralgia occipital', 'boca ardiente', 'neuralgia del pudendo',
     'radiculopatia cervical', 'nervio pinzado', 'estimulacion de la medula espinal',
+    'sindrome de piernas inquietas',
     'nerves', 'nerve pain', 'neuropathic pain', 'neuropathy', 'nerve compression', 'sciatica',
     'carpal tunnel', 'cubital tunnel', 'tarsal tunnel', 'meralgia paresthetica', "morton's neuroma",
     'thoracic outlet syndrome', 'shingles', 'phantom limb pain', 'crps', 'trigeminal neuralgia',
     'occipital neuralgia', 'burning mouth', 'pudendal neuralgia', 'cervical radiculopathy',
-    'pinched nerve', 'spinal cord stimulation',
+    'pinched nerve', 'spinal cord stimulation', 'restless legs syndrome',
   ],
   chronic: [
     'dolor cronico', 'fibromialgia', 'dolor pelvico', 'endometriosis', 'prostatitis cronica',
