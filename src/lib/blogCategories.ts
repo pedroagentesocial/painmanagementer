@@ -57,12 +57,13 @@ const GROUPS: Record<CategoryKey, string[]> = {
     'articulacion sacroiliaca', 'sacroileitis', 'dolor de coxis', 'coccigodinia', 'accidentes de auto',
     'espondilolistesis', 'articulaciones facetarias', 'radiculopatia cervical', 'nervio pinzado',
     'inyecciones epidurales', 'ablacion por radiofrecuencia', 'estimulacion de la medula espinal',
+    'enfermedad degenerativa del disco',
     // en
     'back pain', 'low back pain', 'neck pain', 'cervical pain', 'whiplash', 'posture', 'spine',
     'spinal stenosis', 'herniated disc', 'sciatica', 'ankylosing spondylitis', 'sacroiliac joint',
     'sacroiliitis', 'tailbone pain', 'coccydynia', 'car accidents', 'spondylolisthesis', 'facet joints',
     'cervical radiculopathy', 'pinched nerve', 'epidural injections', 'radiofrequency ablation',
-    'spinal cord stimulation',
+    'spinal cord stimulation', 'degenerative disc disease',
   ],
   head: [
     'dolor de cabeza', 'cefaleas', 'migrana', 'cefalea en racimos', 'cefalea por abuso de medicamentos',
