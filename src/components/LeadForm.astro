@@ -201,7 +201,7 @@ const errorText = 'mt-1.5 text-sm font-medium text-danger';
 </form>
 
 <script>
-  import { actions, isInputError } from 'astro:actions';
+  import { ActionError, actions, isInputError } from 'astro:actions';
 
   // Re-bind on every View Transition: the form node is swapped on navigation,
   // so a fresh listener on the new node is correct (no listener stacking).
@@ -239,7 +239,12 @@ const errorText = 'mt-1.5 text-sm font-medium text-danger';
         button.textContent = button.dataset.sending ?? idle;
       }
 
-      const { data, error } = await actions.lead(new FormData(form));
+      // Sin conexión (o con una respuesta rota) la acción lanza en vez de devolver `error`:
+      // se trata como error para avisar y dejar reintentar, no quedarse en "Enviando…".
+      const { data, error } = await actions.lead(new FormData(form)).catch(() => ({
+        data: undefined,
+        error: new ActionError({ code: 'INTERNAL_SERVER_ERROR' }),
+      }));
 
       if (button) {
         button.disabled = false;
