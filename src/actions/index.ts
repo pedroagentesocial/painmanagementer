@@ -45,7 +45,10 @@ export const server = {
       // un lead real para no darle pistas, y no se entrega nada.
       const motivo = esNombreDeRelleno(input.name)
         ? 'nombre de relleno'
-        : (await esRobot(ctx.request))
+        : // BotID solo en el envío con JavaScript (/_actions/...). El envío HTML de
+          // respaldo (JavaScript apagado) no lleva el reto: ahí solo aplica el
+          // filtro de nombres, para no tirar a una persona real.
+          new URL(ctx.request.url).pathname.startsWith('/_actions/') && (await esRobot(ctx.request))
           ? 'BotID'
           : null;
       if (motivo) {
