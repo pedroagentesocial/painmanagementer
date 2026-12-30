@@ -11,7 +11,7 @@ sources:
     date: 'actualizado el 25 de octubre de 2021'
   - title: 'Ulnar Nerve Entrapment at the Elbow (Cubital Tunnel Syndrome)'
     publisher: 'OrthoInfo, Academia Estadounidense de Cirujanos Ortopédicos (AAOS)'
-    url: 'https://www.orthoinfo.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow-cubital-tunnel-syndrome/'
+    url: 'https://www.orthoinfo.org/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow/'
   - title: 'Ulnar nerve dysfunction'
     publisher: 'MedlinePlus Medical Encyclopedia, Biblioteca Nacional de Medicina de EE. UU.'
     url: 'https://medlineplus.gov/ency/article/000789.htm'
