@@ -210,5 +210,11 @@ const clinicLd = {
         }
       </style>
     </noscript>
+    <script>
+      // Vercel BotID: reto invisible para los envíos del formulario de leads
+      // (Astro Actions → POST /_actions/lead). Ver src/lib/antispam.ts.
+      import { initBotId } from 'botid/client/core';
+      initBotId({ protect: [{ path: '/_actions/*', method: 'POST' }] });
+    </script>
   </body>
 </html>

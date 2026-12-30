@@ -2,6 +2,7 @@ import { ActionError, defineAction } from 'astro:actions';
 import { z } from 'astro:schema'; // Astro re-exports Zod here for Actions.
 import { deliverLead } from '../lib/leads';
 import { verifyTurnstile } from '../lib/turnstile';
+import { esRobot, esNombreDeRelleno } from '../lib/antispam';
 
 /**
  * Server actions. The lead-capture action validates the marketing form with Zod
@@ -37,6 +38,18 @@ export const server = {
     handler: async (input, ctx) => {
       // Honeypot tripped → silently accept and drop (don't tip off the bot).
       if (input.company) {
+        return { ok: true as const, name: input.name };
+      }
+
+      // Anti-robots (ver lib/antispam.ts). Se le responde el mismo éxito que a
+      // un lead real para no darle pistas, y no se entrega nada.
+      const motivo = esNombreDeRelleno(input.name)
+        ? 'nombre de relleno'
+        : (await esRobot(ctx.request))
+          ? 'BotID'
+          : null;
+      if (motivo) {
+        console.warn(`[lead] Descartado (${motivo}) desde ${ctx.clientAddress}`);
         return { ok: true as const, name: input.name };
       }
 
